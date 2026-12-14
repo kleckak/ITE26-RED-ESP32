@@ -719,6 +719,8 @@ static void measurement_task(void *argument)
     // BH1750 potrebuje po zapnuti cas na prvni mereni.
     vTaskDelay(pdMS_TO_TICKS(180));
     TickType_t last_wake_time = xTaskGetTickCount();
+    unsigned int sent_count = 0;
+    unsigned int unsent_count = 0;
 
     while (true) {
         float temperature_c = 0.0f;
@@ -744,10 +746,18 @@ static void measurement_task(void *argument)
                                humidity_result, humidity_percent,
                                light_result, illuminance_lx);
 
+        bool sent = false;
         if (payload_valid && mqtt_connected) {
-            esp_mqtt_client_publish(
-                mqtt_client, MQTT_TOPIC, payload, 0, 0, 0);
+            sent = esp_mqtt_client_publish(
+                mqtt_client, MQTT_TOPIC, payload, 0, 0, 0) >= 0;
         }
+        if (sent) {
+            sent_count++;
+        } else {
+            unsent_count++;
+        }
+        printf("MQTT: odeslano=%u, neodeslano=%u\n",
+               sent_count, unsent_count);
 
         // Pevna perioda: doba mereni a odeslani se nepricita k 60 sekundam.
         xTaskDelayUntil(
