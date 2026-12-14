@@ -746,18 +746,12 @@ static void measurement_task(void *argument)
                                humidity_result, humidity_percent,
                                light_result, illuminance_lx);
 
-        bool sent = false;
-        if (payload_valid && mqtt_connected) {
-            sent = esp_mqtt_client_publish(
-                mqtt_client, MQTT_TOPIC, payload, 0, 0, 0) >= 0;
-        }
-        if (sent) {
+        if (payload_valid && mqtt_connected &&
+            esp_mqtt_client_publish(mqtt_client, MQTT_TOPIC, payload, 0, 0, 0) >= 0)
             sent_count++;
-        } else {
+        else
             unsent_count++;
-        }
-        printf("MQTT: odeslano=%u, neodeslano=%u\n",
-               sent_count, unsent_count);
+        printf("MQTT: odeslano=%u, neodeslano=%u\n", sent_count, unsent_count);
 
         // Pevna perioda: doba mereni a odeslani se nepricita k 60 sekundam.
         xTaskDelayUntil(
