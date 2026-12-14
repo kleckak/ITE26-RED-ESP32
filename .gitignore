@@ -1,0 +1,12 @@
+/main/secrets.h
+/build/
+/managed_components/
+/tmp/
+/.vscode/
+/__pycache__/
+/.clangd
+/sdkconfig
+/sdkconfig.old
+/mqtt_vpn_relay.py
+/DIAGNOSTIKA.txt
+*.pyc

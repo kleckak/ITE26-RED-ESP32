@@ -1,0 +1,6 @@
+dependencies:
+  espressif/ds18b20: "^0.4.0"
+  espressif/mqtt:
+    git: "https://github.com/espressif/esp-mqtt.git"
+    version: "v1.1.0"
+  esp-idf-lib/dht: "^1.2.0"
